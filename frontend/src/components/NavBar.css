@@ -1,7 +1,8 @@
 .navbar_container {
-  width: 100%;
+  width: 100.1%;
   height: 97px;
   left: -1px;
+  top: 0;
   opacity: 1;
   border-bottom-right-radius: 25px;
   border-bottom-left-radius: 25px;
@@ -18,7 +19,7 @@
   display: flex;
   align-items: center;
   flex-direction: row;
-  margin-left: 37px; 
+  margin-left: 37px;
   gap: 10px;
 }
 
@@ -46,5 +47,25 @@
   left: 123px;
   opacity: 1;
   color: blue;
+}
 
+.navbar_auth_container {
+  font-family: Montserrat, sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+
+  margin-left: auto;
+  margin-right: 40px;
+  gap: 32px;
+}
+
+.login_button,
+.register_button {
+  text-decoration: none;
+  color: white;
 }

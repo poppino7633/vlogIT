@@ -1,0 +1,34 @@
+.login_container {
+  width: 703px;
+  height: 703px;
+  top: 218px;
+  left: 608px;
+}
+
+.login_title {
+  width: 332px;
+  height: 98px;
+}
+
+.login_form {
+  gap: 48px;
+}
+
+.forgot_password {
+  margin-top: 44px;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 100%;
+  text-decoration: underline;
+}
+
+.signup_text {
+  margin-top: 40px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.signup_text a {
+  color: #a4b5ff;
+}

@@ -112,5 +112,6 @@ export async function getMe(req, res) {
   if (!user)
     return res.sendStatus(401);
 
+  res.set("Cache-Control", "no-store");
   return res.json(user);
 }

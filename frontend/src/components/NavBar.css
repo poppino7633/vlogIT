@@ -65,7 +65,22 @@
 }
 
 .login_button,
-.register_button {
+.register_button,
+.profile_button,
+.logout_button {
   text-decoration: none;
   color: white;
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.login_button:hover,
+.register_button:hover,
+.profile_button:hover,
+.logout_button:hover {
+  opacity: 0.75;
 }

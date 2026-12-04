@@ -1,0 +1,178 @@
+.profile_page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding-top: 127px;
+  padding-bottom: 30px;
+  box-sizing: border-box;
+}
+.profile_container {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  background: rgba(43, 78, 214, 1);
+  border-radius: 25px;
+  box-shadow: 0px 1px 14px 0px rgba(2, 27, 44, 1);
+  color: white;
+  overflow: hidden;
+}
+
+/* Profile header */
+
+.profile_header {
+  display: flex;
+  align-items: center;
+  padding: 30px 40px;
+  gap: 30px;
+}
+
+.profile_avatar {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d9d9d9;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile_avatar .avatar_image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile_info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.profile_username {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.profile_details {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.profile_subscribers {
+  font-size: 18px;
+}
+
+/* Profile buttons */
+
+.edit_profile_button,
+.create_post_button,
+.filter_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 24px;
+  background: #494949;
+  color: white;
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.edit_profile_button:hover,
+.create_post_button:hover,
+.filter_button:hover {
+  background: #606060;
+}
+
+
+.profile_content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.profile_toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 25px 40px;
+}
+
+.profile_vlogs_title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.create_post_button {
+  justify-self: start;
+}
+
+.filter_button {
+  justify-self: end;
+}
+
+.vlog_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 6%;
+  row-gap: 60px;
+  padding: 30px 60px 60px;
+}
+
+@media (max-width: 900px) {
+  .vlog_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile_header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile_details {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .profile_toolbar {
+    padding: 20px;
+    gap: 10px;
+  }
+
+  .profile_vlogs_title {
+    font-size: 20px;
+  }
+
+  .create_post_button,
+  .filter_button {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .vlog_grid {
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+    padding: 20px;
+  }
+}

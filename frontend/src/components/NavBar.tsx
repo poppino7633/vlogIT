@@ -1,6 +1,7 @@
 import './NavBar.css'
 import logo from '../assets/logo.svg'
-import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { Link, useNavigate } from "react-router-dom";
 
 function Logo() {
   return (
@@ -14,16 +15,52 @@ function Logo() {
 }
 
 export default function NavBar() {
+  const { isAuthenticated, loading, logout } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    try {
+      await logout();
+      navigate("/");
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
   return (
     <div className="navbar_container">
       <Logo />
       <div className="navbar_auth_container">
-        <Link to="/login" className="login_button">
-          Login
-        </Link>
-        <Link to="/register" className="register_button">
-          Register
-        </Link>
+
+
+        {!loading && (
+          isAuthenticated ? (
+            <>
+              <Link to="/profile" className="profile_button">
+                Profile
+              </Link>
+
+              <button
+                type="button"
+                className="logout_button"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="login_button">
+                Login
+              </Link>
+
+              <Link to="/register" className="register_button">
+                Register
+              </Link>
+            </>
+          )
+        )}
+
       </div>
     </div>
   );

@@ -1,0 +1,314 @@
+.home_container {
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+  min-height: calc(100dvh - var(--navbar-height));
+
+  display: flex;
+  flex-direction: column;
+
+  background: white;
+  color: #171717;
+  overflow: hidden;
+}
+
+/* Hero */
+
+.home_hero {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  aspect-ratio: 1.95 / 1;
+
+  overflow: hidden;
+}
+
+.home_hero_frame {
+  position: absolute;
+  inset: 3% 2%;
+
+  border: 1px solid #b5b5b5;
+  border-radius: 24px;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.home_hero_turtle {
+  position: absolute;
+
+  width: 13%;
+  height: auto;
+
+  top: 12%;
+  left: 15%;
+}
+
+.home_brand {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 24%;
+  gap: 12px;
+}
+
+.home_brand_logo {
+  display: block;
+  width: 65%;
+  height: auto;
+}
+
+.home_brand h1 {
+  margin: 0;
+
+  font-size: clamp(32px, 6vw, 110px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.home_hero_selfie {
+  position: absolute;
+
+  width: 36%;
+  height: auto;
+
+  top: 5%;
+  right: -2%;
+
+  pointer-events: none;
+}
+
+.home_hero_characters {
+  position: absolute;
+
+  width: 34%;
+  height: auto;
+
+  bottom: -5%;
+  left: 8%;
+}
+
+/* Welcome banner */
+
+.home_welcome {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: clamp(16px, 1.5vw, 32px) 24px;
+
+  background: #2b4ed6;
+  color: white;
+  text-align: center;
+}
+
+.home_welcome p {
+  max-width: 900px;
+  margin: 0;
+
+  font-size: clamp(16px, 2.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Bottom section */
+
+.home_bottom {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  aspect-ratio: 2.15 / 1;
+  flex-grow: 1;
+
+  overflow: hidden;
+}
+
+.home_bottom_selfie {
+  position: absolute;
+
+  width: 34%;
+  height: auto;
+
+  top: 8%;
+  left: 8%;
+
+  transform: scaleX(-1);
+}
+
+.home_bottom_turtle {
+  position: absolute;
+
+  width: 14%;
+  height: auto;
+
+  top: 10%;
+  left: 54%;
+}
+
+.home_bottom_characters {
+  position: absolute;
+
+  width: 34%;
+  height: auto;
+
+  bottom: -8%;
+  right: -10%;
+}
+
+.home_socials {
+  position: absolute;
+
+  bottom: 4%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(12px, 2vw, 32px);
+}
+
+.home_socials img {
+  display: block;
+
+  width: clamp(20px, 2.5vw, 40px);
+  height: auto;
+}
+
+
+@media (max-width: 1199px) {
+  .home_hero {
+    aspect-ratio: 1.25 / 1;
+  }
+
+  .home_hero_turtle {
+    width: 17%;
+    top: 18%;
+    left: 10%;
+  }
+
+  .home_brand {
+    width: 35%;
+  }
+
+  .home_hero_selfie {
+    width: 43%;
+    top: 22%;
+    right: -12%;
+  }
+
+  .home_hero_characters {
+    width: 44%;
+    left: 0;
+    bottom: -3%;
+  }
+
+  .home_bottom {
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .home_bottom_selfie {
+    width: 43%;
+    left: 0;
+  }
+
+  .home_bottom_turtle {
+    width: 23%;
+    left: 60%;
+  }
+
+  .home_bottom_characters {
+    width: 40%;
+    right: -15%;
+  }
+}
+
+@media (max-width: 767px) {
+  .home_hero {
+    aspect-ratio: 0.65 / 1;
+  }
+
+  .home_hero_frame {
+    inset: 2% 4%;
+    border-radius: 14px;
+  }
+
+  .home_hero_turtle {
+    width: 24%;
+    top: 6%;
+    left: 9%;
+  }
+
+  .home_brand {
+    width: 48%;
+    top: 48%;
+    gap: 8px;
+  }
+
+  .home_brand h1 {
+    font-size: clamp(28px, 10vw, 64px);
+  }
+
+  .home_hero_selfie {
+    width: 57%;
+    top: 30%;
+    right: -23%;
+  }
+
+  .home_hero_characters {
+    width: 70%;
+    left: -5%;
+    bottom: -1%;
+  }
+
+  .home_welcome {
+    padding: 14px 20px;
+  }
+
+  .home_welcome p {
+    font-size: 15px;
+  }
+
+  .home_bottom {
+    aspect-ratio: 0.85 / 1;
+  }
+
+  .home_bottom_selfie {
+    width: 56%;
+    top: 12%;
+    left: -12%;
+  }
+
+  .home_bottom_turtle {
+    width: 27%;
+    top: 12%;
+    left: 64%;
+  }
+
+  .home_bottom_characters {
+    width: 48%;
+    right: -22%;
+    bottom: -5%;
+  }
+
+  .home_socials {
+    bottom: 5%;
+  }
+}

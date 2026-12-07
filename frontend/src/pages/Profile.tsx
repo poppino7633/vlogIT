@@ -97,6 +97,7 @@ export default function Profile() {
           </div>
         </div>
 
+
         <div className="profile_content">
           <div className="profile_toolbar">
             <button
@@ -111,30 +112,41 @@ export default function Profile() {
               My Vlogs
             </h2>
 
-            <button className="filter_button">
+            <button
+              type="button"
+              className="filter_button"
+            >
               Filters
             </button>
           </div>
+
+          {vlogsLoading ? (
+            <p className="profile_status">
+              Loading vlogs...
+            </p>
+          ) : vlogsError ? (
+            <p className="profile_status">
+              {vlogsError}
+            </p>
+          ) : vlogs.length === 0 ? (
+            <p className="profile_status">
+              Nu ai incarcat niciun Vlog :(
+            </p>
+          ) : (
+            <div className="vlog_grid">
+              {vlogs.map(vlog => (
+                <VlogCard
+                  key={vlog._id}
+                  vlog={vlog}
+                  onPlay={setPlayingVlog}
+                  onEdit={setEditingVlog}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
-        {vlogsLoading ? (
-          <p>Loading vlogs...</p>
-        ) : vlogsError ? (
-          <p>{vlogsError}</p>
-        ) : vlogs.length === 0 ? (
-          <p>Nu ai incarcat niciun Vlog :(</p>
-        ) : (
-          <div className="vlog_grid">
-            {vlogs.map(vlog => (
-              <VlogCard
-                key={vlog._id}
-                vlog={vlog}
-                onPlay={setPlayingVlog}
-                onEdit={setEditingVlog}
-              />
-            ))}
-          </div>
-        )}
+
       </div>
 
 

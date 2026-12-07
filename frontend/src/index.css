@@ -14,16 +14,48 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: white;
+
+
+  /* Brand colors */
+  --color-primary: #2b4ed6;
+  --color-primary-light: #4260f3;
+  --color-button: #302d31;
+  --color-button-hover: #403d41;
+  --color-background: #ffffff;
+
+  /* Layout */
+  --navbar-height: 97px;
+  --page-padding: clamp(16px, 3vw, 48px);
+
+  /* Border radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 25px;
+
+  /* Shadows */
+  --shadow-sm: 0 3px 6px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.4);
+
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1199px) {
   :root {
-    font-size: 16px;
+    --navbar-height: 72px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --navbar-height: 56px;
   }
 }
 
 body {
   font-family: var(--sans);
+  margin: 0;
 }
 
 button,
@@ -33,27 +65,3 @@ select {
   font-family: inherit;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-
-body {
-  margin: 0;
-}

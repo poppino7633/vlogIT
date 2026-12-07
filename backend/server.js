@@ -5,6 +5,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import vlogRoutes from "./routes/vlogRoutes.js";
 import { uploadRoot } from "./services/storageService.js";
 import path from "node:path";
 import multer from "multer";
@@ -25,6 +26,7 @@ app.use(
     express.static(path.join(uploadRoot, "avatars"))
 );
 app.use("/api/auth", authRoutes);
+app.use("/api/vlogs", vlogRoutes);
 
 app.use((err, req, res, next) => {
     if (err instanceof multer.MulterError) {

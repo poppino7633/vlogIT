@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import mongoose from "mongoose";
 
 export const uploadRoot = path.resolve("uploads");
 
@@ -29,4 +30,39 @@ export async function deleteFile(url) {
         throw new Error("Invalid file path");
 
     await fs.rm(filePath, { force: true });
+}
+
+export const vlogRoot = path.join(uploadRoot, "vlogs");
+
+export const vlogTempRoot = path.join(uploadRoot, "temp");
+
+export function getVlogDirectory(id) {
+    if (!mongoose.isObjectIdOrHexString(id)) {
+        throw new Error("Invalid vlog ID");
+    }
+
+    return path.join(vlogRoot, id.toString().toLowerCase());
+}
+
+export function getVlogVideoPath(id) {
+    return path.join(getVlogDirectory(id), "video.mp4");
+}
+
+export function getVlogThumbnailPath(id) {
+    return path.join(getVlogDirectory(id), "thumbnail.webp");
+}
+
+export async function saveVlogVideo(id, tempPath) {
+    await fs.mkdir(getVlogDirectory(id), {
+        recursive: true
+    });
+
+    await fs.rename(tempPath, getVlogVideoPath(id));
+}
+
+export async function deleteVlogFiles(id) {
+    await fs.rm(getVlogDirectory(id), {
+        recursive: true,
+        force: true
+    });
 }

@@ -21,6 +21,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -52,6 +53,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }
 
+  async function refreshUser() {
+    const updatedUser = await getCurrentUser();
+    setUser(updatedUser);
+  }
+
+
   return (
     <AuthContext.Provider
       value={{
@@ -60,6 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isAuthenticated: user !== null,
         login,
         logout,
+        refreshUser,
       }}
     >
       {children}
@@ -75,3 +83,4 @@ export function useAuth() {
 
   return context;
 }
+

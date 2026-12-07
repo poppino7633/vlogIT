@@ -10,6 +10,7 @@ import { getUserVlogs } from "../services/vlogService";
 import VlogPlayer from "../components/VlogPlayer";
 import EditVlogModal from "../components/EditVlogModal";
 import UploadVlogModal from "../components/UploadVlogModal";
+import EditProfileModal from "../components/EditProfileModal";
 
 
 export default function Profile() {
@@ -21,6 +22,7 @@ export default function Profile() {
   const [playingVlog, setPlayingVlog] = useState<Vlog | null>(null);
   const [editingVlog, setEditingVlog] = useState<Vlog | null>(null);
   const [uploadingVlog, setUploadingVlog] = useState(false);
+  const [editingProfile, setEditingProfile] = useState(false);
 
   const userId = user?._id;
 
@@ -66,7 +68,12 @@ export default function Profile() {
           <div className="profile_avatar">
             <img
               className={user.avatar ? "avatar_image" : "avatar_placeholder"}
-              src={user.avatar ? getAvatarUrl(user._id) : defaultAvatar}
+
+              src={
+                user.avatar
+                  ? `${getAvatarUrl(user._id)}?v=${encodeURIComponent(user.avatar)}`
+                  : defaultAvatar
+              }
               alt="Profile avatar"
             />
           </div>
@@ -81,7 +88,9 @@ export default function Profile() {
                 Subscribers: 0
               </span>
 
-              <button className="edit_profile_button">
+              <button className="edit_profile_button"
+                onClick={() => setEditingProfile(true)}
+              >
                 Edit Profile
               </button>
             </div>
@@ -167,6 +176,11 @@ export default function Profile() {
         />
       )}
 
+      {editingProfile && (
+        <EditProfileModal
+          onClose={() => setEditingProfile(false)}
+        />
+      )}
 
     </main>
   );

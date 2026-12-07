@@ -5,7 +5,9 @@ import {
     getVlogs,
     getVlog,
     getVlogVideo,
-    getVlogThumbnail
+    getVlogThumbnail,
+    updateVlog,
+    deleteVlog
 } from "../controllers/vlogController.js";
 
 import {
@@ -32,5 +34,9 @@ router.post(
     uploadVideo,
     createVlog
 );
+
+router.patch("/:id", authenticate, updateVlog);
+
+router.delete("/:id", authenticate, deleteVlog);
 
 export default router;

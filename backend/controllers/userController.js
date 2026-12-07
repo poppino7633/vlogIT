@@ -103,3 +103,47 @@ export async function updateAvatar(req, res) {
     });
   }
 }
+
+export async function updateProfile(req, res) {
+  const { username } = req.body ?? {};
+
+  if (typeof username !== "string" || !username.trim()) {
+    return res.status(400).json({
+      message: "Invalid username"
+    });
+  }
+
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.userId,
+      {
+        $set: {
+          username: username.trim()
+        }
+      },
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!user) {
+      return res.sendStatus(401);
+    }
+
+    return res.json(user);
+
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Username already taken"
+      });
+    }
+
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Failed to update profile"
+    });
+  }
+}

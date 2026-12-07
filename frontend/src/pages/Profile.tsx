@@ -3,17 +3,54 @@ import { useAuth } from "../context/AuthContext";
 import VlogCard from "../components/VlogCard";
 import defaultAvatar from "../assets/default-avatar.png"
 import "./Profile.css";
+import { getAvatarUrl } from "../services/userService";
+import { useEffect, useState } from "react";
+import type { Vlog } from "../types/vlog";
+import { getUserVlogs } from "../services/vlogService";
+import VlogPlayer from "../components/VlogPlayer";
+import EditVlogModal from "../components/EditVlogModal";
+import UploadVlogModal from "../components/UploadVlogModal";
 
-const API_URL = import.meta.env.VITE_API_URL;
-
-const mockVlogs = Array.from({ length: 6 }, (_, i) => ({
-  id: i,
-  title: "TITLUTITLUTITLUTITLU",
-  views: 15
-}));
 
 export default function Profile() {
   const { user, loading } = useAuth();
+
+  const [vlogs, setVlogs] = useState<Vlog[]>([]);
+  const [vlogsLoading, setVlogsLoading] = useState(true);
+  const [vlogsError, setVlogsError] = useState<string | null>(null);
+  const [playingVlog, setPlayingVlog] = useState<Vlog | null>(null);
+  const [editingVlog, setEditingVlog] = useState<Vlog | null>(null);
+  const [uploadingVlog, setUploadingVlog] = useState(false);
+
+  const userId = user?._id;
+
+  useEffect(() => {
+    if (!userId)
+      return;
+
+    let cancelled = false;
+
+    setVlogsLoading(true);
+    setVlogsError(null);
+
+    getUserVlogs(userId)
+      .then(data => {
+        if (!cancelled)
+          setVlogs(data);
+      })
+      .catch(err => {
+        if (!cancelled)
+          setVlogsError(err.message);
+      })
+      .finally(() => {
+        if (!cancelled)
+          setVlogsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
 
   if (loading)
     return <div>Loading...</div>;
@@ -29,9 +66,9 @@ export default function Profile() {
           <div className="profile_avatar">
             <img
               className={user.avatar ? "avatar_image" : "avatar_placeholder"}
-              src={user.avatar ? `${API_URL}/api/users/${user._id}/avatar` : defaultAvatar}
+              src={user.avatar ? getAvatarUrl(user._id) : defaultAvatar}
               alt="Profile avatar"
-            />          
+            />
           </div>
 
           <div className="profile_info">
@@ -53,7 +90,11 @@ export default function Profile() {
 
         <div className="profile_content">
           <div className="profile_toolbar">
-            <button className="create_post_button">
+            <button
+              type="button"
+              className="create_post_button"
+              onClick={() => setUploadingVlog(true)}
+            >
               Create Post
             </button>
 
@@ -65,18 +106,68 @@ export default function Profile() {
               Filters
             </button>
           </div>
+        </div>
 
+        {vlogsLoading ? (
+          <p>Loading vlogs...</p>
+        ) : vlogsError ? (
+          <p>{vlogsError}</p>
+        ) : vlogs.length === 0 ? (
+          <p>Nu ai incarcat niciun Vlog :(</p>
+        ) : (
           <div className="vlog_grid">
-            {mockVlogs.map(vlog => (
+            {vlogs.map(vlog => (
               <VlogCard
-                key={vlog.id}
-                title={vlog.title}
-                views={vlog.views}
+                key={vlog._id}
+                vlog={vlog}
+                onPlay={setPlayingVlog}
+                onEdit={setEditingVlog}
               />
             ))}
           </div>
-        </div>
+        )}
       </div>
+
+
+      {playingVlog && (
+        <VlogPlayer
+          vlog={playingVlog}
+          onClose={() => setPlayingVlog(null)}
+        />
+      )}
+
+      {editingVlog && (
+        <EditVlogModal
+          key={editingVlog._id}
+          vlog={editingVlog}
+          onClose={() => setEditingVlog(null)}
+
+          onUpdated={updated => {
+            setVlogs(current =>
+              current.map(vlog =>
+                vlog._id === updated._id ? updated : vlog
+              )
+            );
+          }}
+
+          onDeleted={id => {
+            setVlogs(current =>
+              current.filter(vlog => vlog._id !== id)
+            );
+          }}
+        />
+      )}
+
+      {uploadingVlog && (
+        <UploadVlogModal
+          onClose={() => setUploadingVlog(false)}
+          onCreated={vlog => {
+            setVlogs(current => [vlog, ...current]);
+          }}
+        />
+      )}
+
+
     </main>
   );
 }

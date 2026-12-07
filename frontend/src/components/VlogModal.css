@@ -1,0 +1,200 @@
+.vlog_modal_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: transparent;
+}
+
+.vlog_player_modal,
+.edit_vlog_modal {
+  position: relative;
+
+  width: 900px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+  padding: 25px;
+
+  background: #2b4ed6;
+  color: white;
+
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.vlog_modal_close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+  color: black;
+
+  cursor: pointer;
+}
+
+.vlog_player_video {
+  display: block;
+
+  width: 100%;
+  max-height: 65vh;
+
+  margin-top: 20px;
+  border-radius: 12px;
+  background: black;
+}
+
+.vlog_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vlog_tags span {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.edit_vlog_content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  gap: 40px;
+  margin-top: 15px;
+}
+
+.edit_vlog_preview {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  border-radius: 16px;
+  background: #4260f3;
+
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.edit_vlog_fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.edit_vlog_fields label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+
+  white-space: nowrap;
+}
+
+.edit_vlog_fields input,
+.edit_vlog_fields textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  font: inherit;
+  color: white;
+}
+
+.edit_vlog_fields textarea {
+  resize: none;
+  min-height: 48px;
+  line-height: 1.5;
+}
+
+.edit_vlog_actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  margin-top: 30px;
+}
+
+.edit_vlog_actions button {
+  min-width: 180px;
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #302d31;
+  color: white;
+
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.edit_vlog_actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vlog_modal_error {
+  color: #ffbaba;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .edit_vlog_content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+
+
+.edit_vlog_fields label:focus-within {
+  border-bottom-color: white;
+}
+
+.edit_vlog_fields input,
+.edit_vlog_fields textarea {
+  padding: 0;
+  line-height: 1.5;
+}
+
+.edit_vlog_modal {
+  width: 62vw;
+  max-width: 1150px;
+}
+
+@media (max-width: 700px) {
+  .edit_vlog_modal,
+  .vlog_player_modal {
+    width: 100%;
+  }
+}

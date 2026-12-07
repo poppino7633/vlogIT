@@ -13,13 +13,7 @@ import {
   logout as apiLogout,
 } from "../services/authService";
 
-interface User {
-  _id: string;
-  email: string;
-  username: string;
-  avatar?: string | null;
-
-}
+import type { User } from "../types/user";
 
 interface AuthContextType {
   user: User | null;

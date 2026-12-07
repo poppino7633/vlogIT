@@ -1,0 +1,157 @@
+.upload_vlog_modal {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+
+  width: 62vw;
+  max-width: 1150px;
+  max-height: 90vh;
+
+  padding: 24px;
+  box-sizing: border-box;
+  overflow-y: auto;
+
+  background: #2b49ce;
+  color: white;
+
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.upload_vlog_media {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 340px;
+
+  background: #4260f3;
+  border-radius: 16px;
+  overflow: hidden;
+
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.upload_select_button {
+  padding: 8px 14px;
+
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+
+  color: white;
+  font: inherit;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.upload_select_button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.upload_vlog_preview {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  object-fit: contain;
+  background: black;
+}
+
+.upload_replace_button {
+  margin: 12px;
+  padding: 8px 16px;
+
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+
+  color: white;
+  font: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+.upload_vlog_details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+  padding: 16px 8px;
+}
+
+.upload_vlog_details .edit_vlog_fields {
+  gap: 28px;
+}
+
+.upload_submit_button {
+  align-self: center;
+
+  width: 75%;
+  padding: 14px 24px;
+  margin-top: 40px;
+
+  background: #302d31;
+  border: none;
+  border-radius: 10px;
+
+  color: white;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+
+  cursor: pointer;
+}
+
+.upload_submit_button:hover:not(:disabled) {
+  background: #403d41;
+}
+
+.upload_vlog_modal button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload_status {
+  margin-top: 12px;
+
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 900px) {
+  .upload_vlog_modal {
+    width: 90vw;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .upload_vlog_modal {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .upload_vlog_media {
+    min-height: 220px;
+  }
+
+  .upload_submit_button {
+    width: 100%;
+    margin-top: 24px;
+  }
+}

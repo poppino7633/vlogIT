@@ -1,9 +1,9 @@
-const API_URL = import.meta.env.VITE_API_URL;
+import { apiRequest } from "./api";
+import type { User } from "../types/user";
 
 export async function login(email: string, password: string) {
-  const response = await fetch(`${API_URL}/api/auth/login`, {
+  const response = await apiRequest("/api/auth/login", {
     method: "POST",
-    credentials: "include",
     headers: {
       "Content-Type": "application/json",
     },
@@ -17,19 +17,16 @@ export async function login(email: string, password: string) {
 }
 
 export async function logout() {
-  const response = await fetch(`${API_URL}/api/auth/logout`, {
+  const response = await apiRequest("/api/auth/logout", {
     method: "POST",
-    credentials: "include",
   });
 
   if (!response.ok)
     throw new Error("Logout failed");
 }
 
-export async function getCurrentUser() {
-  const response = await fetch(`${API_URL}/api/auth/me`, {
-    method: "GET",
-    credentials: "include",
+export async function getCurrentUser(): Promise<User | null> {
+  const response = await apiRequest("/api/auth/me", {
     cache: "no-store",
   });
 
@@ -38,10 +35,6 @@ export async function getCurrentUser() {
 
   if (!response.ok)
     throw new Error("Failed to fetch current user");
-  const data = await response.json();
 
-  console.log("Response status:", response.status);
-  console.log("Response body:", data);
-
-  return data;
+  return await response.json();
 }

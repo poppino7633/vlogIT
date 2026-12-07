@@ -190,3 +190,16 @@
     margin-top: 16px;
   }
 }
+
+.auth_error {
+  margin: 0;
+  color: #ffcccc;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.auth_submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -29,7 +29,7 @@ export default function Profile() {
           <div className="profile_avatar">
             <img
               className={user.avatar ? "avatar_image" : "avatar_placeholder"}
-              src={user.avatar ? `${API_URL}${user.avatar}` : defaultAvatar}
+              src={user.avatar ? `${API_URL}/api/users/${user._id}/avatar` : defaultAvatar}
               alt="Profile avatar"
             />          
           </div>

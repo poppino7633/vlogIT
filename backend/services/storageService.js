@@ -66,3 +66,19 @@ export async function deleteVlogFiles(id) {
         force: true
     });
 }
+
+export function getAvatarPath(url) {
+    const prefix = "/uploads/avatars/";
+
+    if (typeof url !== "string" || !url.startsWith(prefix)) {
+        throw new Error("Invalid avatar path");
+    }
+
+    const filename = url.slice(prefix.length);
+
+    if (!/^[a-f0-9-]{36}\.(jpg|jpeg|png|webp)$/i.test(filename)) {
+        throw new Error("Invalid avatar filename");
+    }
+
+    return path.join(uploadRoot, "avatars", filename);
+}

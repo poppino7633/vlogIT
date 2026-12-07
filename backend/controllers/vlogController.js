@@ -116,7 +116,7 @@ export async function createVlog(req, res, next) {
 export async function getVlogs(req, res, next) {
     try {
         const vlogs = await Vlog.find()
-            .populate("author", "username avatar")
+            .populate("author", "username")
             .sort({ createdAt: -1 });
 
         return res.json(vlogs);
